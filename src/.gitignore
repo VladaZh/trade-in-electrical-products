@@ -13,7 +13,7 @@ dmypy.json
 .env
 .coverage
 
-.idea/
+../.idea/
 
 *.class
 target/
