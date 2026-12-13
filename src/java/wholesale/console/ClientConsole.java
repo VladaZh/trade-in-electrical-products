@@ -173,7 +173,12 @@ public class ClientConsole extends RoleConsole {
                 continue;
             }
             int pid = (int) parsed[0];
-            lines.merge(pid, parsed[1], Long::sum);
+            try {
+                lines.merge(pid, parsed[1], Math::addExact);
+            } catch (ArithmeticException e) {
+                Out.println("Суммарное количество слишком велико.");
+                continue;
+            }
             Out.println("  В заказе: " + products.get(pid).getName() + " - " + lines.get(pid) + " шт.");
         }
     }

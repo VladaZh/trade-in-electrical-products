@@ -145,12 +145,12 @@ public class WarehouseConsole extends RoleConsole {
 
     private void formBatch(ShopState state, Order order) {
         PickBatch batch = state.freeStock().formBatch(state.itemsOf(order.getOrderId()));
-        Out.println("Сформирована партия: " + batch.getPicks().size() + " строк отбора");
         if (!batch.isComplete()) {
             Out.println("Не удалось собрать заказ: товар зарезервирован под другие заказы.");
             return;
         }
         order.reserve(batch.getPicks());
+        Out.println("Сформирована партия: " + batch.getPicks().size() + " строк отбора");
         for (Pick p : batch.getPicks()) {
             String name = state.products().get(p.getProductId()).getName();
             Out.println("  партия " + p.getLotId() + ", ячейка " + p.getCell() + ": " + name + " - " + p.getQty() + " шт.");

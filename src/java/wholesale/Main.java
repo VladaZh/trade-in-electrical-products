@@ -12,7 +12,7 @@ import wholesale.storage.StateStore;
 import wholesale.util.Out;
 
 public final class Main {
-    private static final String USAGE = "Использование: java -cp out wholesale.Main <роль>\n"
+    private static final String USAGE = "Использование: java -cp <out+JDBC> wholesale.Main <роль>\n"
             + "  client     - консоль клиента\n"
             + "  sales      - консоль отдела продаж\n"
             + "  warehouse  - консоль склада\n"
@@ -26,6 +26,9 @@ public final class Main {
         int code;
         try {
             code = run(args);
+        } catch (IllegalStateException e) {
+            System.err.println(e.getMessage());
+            code = 2;
         } finally {
             Out.flush();
         }
@@ -34,14 +37,10 @@ public final class Main {
 
     static int run(String[] args) {
         String role = args.length > 0 ? args[0] : null;
-        String pathText = System.getenv("DATA_FILE");
-        if (pathText == null) {
-            pathText = Path.of("data", "state.json").toString();
-        }
-        StateStore store = new StateStore(Path.of(pathText));
+        StateStore store = new StateStore(Path.of("../../db"));
         if ("reset".equals(role)) {
-            store.init(true);
-            Out.println("Данные сброшены (" + pathText + ").");
+            store.reset();
+            Out.println("Демонстрационные данные восстановлены.");
             return 0;
         }
         ConsoleIO io = new ConsoleIO();
@@ -58,7 +57,6 @@ public final class Main {
             Out.println(USAGE);
             return 1;
         }
-        store.init(false);
         try {
             return console.run();
         } catch (EndOfInputException e) {

@@ -27,22 +27,6 @@ public class ShopState {
         this.warehouse = warehouse;
     }
 
-    public static ShopState initial() {
-        List<StockLot> lots = new ArrayList<>();
-        lots.add(new StockLot(1, 101, 20, "2026-09-01", "A-01"));
-        lots.add(new StockLot(2, 101, 15, "2026-10-05", "A-02"));
-        lots.add(new StockLot(3, 102, 500, "2026-09-20", "B-01"));
-        lots.add(new StockLot(4, 103, 40, "2026-10-01", "C-01"));
-        lots.add(new StockLot(5, 103, 60, "2026-08-15", "C-02"));
-        ShopState s = new ShopState(new Warehouse(lots));
-        s.clients.put(1, new Client(1, "ООО «ЭлектроМонтаж»", "+7-495-111-22-33", "Москва, ул. Складочная, 1"));
-        s.clients.put(2, new Client(2, "ИП Соколов А.В.", "+7-916-555-44-33", ""));
-        s.products.put(101, new Product(101, "Кабель ВВГнг 3x2.5 (бухта 100 м)", new BigDecimal("9500.0")));
-        s.products.put(102, new Product(102, "Автомат C16 1P", new BigDecimal("180.0")));
-        s.products.put(103, new Product(103, "Розетка с заземлением", new BigDecimal("95.0")));
-        return s;
-    }
-
     public Map<Integer, Client> clients() {
         return Collections.unmodifiableMap(clients);
     }

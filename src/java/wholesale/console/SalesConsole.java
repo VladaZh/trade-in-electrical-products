@@ -48,6 +48,11 @@ public class SalesConsole extends RoleConsole {
         }
         if (io.askYesNo("\n  Данные заказа корректны?")) {
             store.runLockedVoid(s -> s.orderInStatus(orderId, OrderStatus.SALES_CHECK).ifPresent(o -> {
+                List<String> errors = checker.check(o, s.clients(), s.itemsOf(orderId), s.products());
+                if (!errors.isEmpty()) {
+                    Out.println("Заказ не подтверждён: " + String.join("; ", errors));
+                    return;
+                }
                 o.confirmData();
                 o.sendInfoToWarehouse();
                 Out.println("Корректность данных подтверждена");

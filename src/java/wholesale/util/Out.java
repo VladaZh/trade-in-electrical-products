@@ -13,8 +13,10 @@ public final class Out {
     private Out() {
     }
 
-    public static void redirect(PrintStream stream) {
+    public static PrintStream redirect(PrintStream stream) {
+        PrintStream previous = target;
         target = stream;
+        return previous;
     }
 
     public static void print(String text) {

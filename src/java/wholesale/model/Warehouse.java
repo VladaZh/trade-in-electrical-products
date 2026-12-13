@@ -67,7 +67,7 @@ public class Warehouse {
                     candidates.add(lot);
                 }
             }
-            candidates.sort(Comparator.comparing(StockLot::getReceived)); // сортировка устойчивая
+            candidates.sort(Comparator.comparing(StockLot::getReceived));
             for (StockLot lot : candidates) {
                 if (need == 0) {
                     break;
